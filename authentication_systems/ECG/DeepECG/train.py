@@ -97,7 +97,7 @@ if __name__ == "__main__":
     
     dataset = args.dataset
     epochs = args.epochs  # they did 500 epochs
-    device = 'cuda:0'
+    device = 'cuda:0' if torch.cuda.is_available() else 'cpu'
     log_interval = args.log_interval
 
     # Hardcoding some training choices here for the strongest case for each 

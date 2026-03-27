@@ -158,7 +158,7 @@ if __name__ == "__main__":
 
     # write_path = ....ecgxtractor... bidmc/original/train or bidmc/original/test, indicating the
     # patient split used. and then for a spoof one for exmaple, bidmc/my_cardiogan/test only 
-    write_path = os.path.join('/media', 'big_hdd', 'kveena', 'ecgxtractor', 'datasets', args.dataset, args.spoof_name, split_name)
+    write_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'datasets', args.dataset, args.spoof_name, split_name)
 
     NUM_SEGS_PER_PATIENT = defaultdict(int)  # to just print out at the end for our fyi
     SEGS_PER_PATIENT = defaultdict(list)

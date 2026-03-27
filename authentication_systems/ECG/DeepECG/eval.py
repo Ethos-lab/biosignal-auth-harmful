@@ -107,7 +107,7 @@ if __name__ == "__main__":
     print("Match style chosen: ", args.match_style)
 
 
-    saved_model = torch.load(args.model_path)
+    saved_model = torch.load(args.model_path, weights_only=False)
     num_classes = saved_model['num_train_classes']
     sig_len = saved_model['sig_len'] # unused now
     train_fs = 128 if not 'fs' in saved_model else saved_model['fs']  # also kinda unused cause it'll always be 128
