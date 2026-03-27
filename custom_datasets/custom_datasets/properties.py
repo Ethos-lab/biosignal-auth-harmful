@@ -1,9 +1,12 @@
 """
 Dataset properties that get accessed from ./datasets.py
 """
+import os
 from dataclasses import dataclass
 
-hdd = '/path/to/root/hdd'
+# Root for dataset storage: ecg_spoofing/data (or ECG_DATA_ROOT env var)
+_ecg_spoofing_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+hdd = os.environ.get('ECG_DATA_ROOT', os.path.join(_ecg_spoofing_root, 'data'))
 
 def get_props(dataset, spoof, spoof_name):
     attr_name = helper_attr_name(dataset, spoof, spoof_name)
@@ -33,7 +36,7 @@ class DatasetProps:
 
 bidmc = DatasetProps('bidmc',
     'original',
-    hdd + 'egm-ecg-cyclegan/data/ECGPPG_BIDMC/physionet.org/files/bidmc/1.0.0/bidmc_csv',
+    os.path.join(hdd, 'bidmc'),
     ['ecg', 'ppg', 'rr', 'spo2'], # TODO
     {'ecg': 125, 'ppg': 125},
     ['05', '22', '21', '31', '02', '07', '28', '50', '29', '42', '40', '44', '24', '13', '26', '01', '48', '43', '23', '45', '53', '06', '36', '10', '03', '32',  '16', '04', '25', '20', '35', '11', '08', '46'],
@@ -42,7 +45,7 @@ bidmc = DatasetProps('bidmc',
 
 bidmc_spoof_my_cardiogan_contrastive = DatasetProps('bidmc',
     'my_cardiogan_contrastive',
-    hdd + 'spoofed/my_cardiogan_contrastive/ecgppg_bidmc',
+    os.path.join(hdd, 'spoofed', 'my_cardiogan_contrastive', 'ecgppg_bidmc'),
     ['ecg', 'ppg'],
     {'ecg': 128, 'ppg': 128},
     ['05', '22', '21', '31', '02', '07', '28', '50', '29', '42', '40', '44', '24', '13', '26', '01', '48', '43', '23', '45', '53', '06', '36', '10', '03', '32',  '16', '04', '25', '20', '35', '11', '08', '46'],
