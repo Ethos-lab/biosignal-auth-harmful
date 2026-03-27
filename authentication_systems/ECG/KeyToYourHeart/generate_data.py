@@ -3,13 +3,15 @@
 # SVM-based, after standard signal processing
 import argparse
 import os
+import sys
 from signal_processing import SignalProcessor
 from sklearn.decomposition import PCA
-import mat73
 import numpy as np
 
 from custom_datasets import datasets
 from collections import defaultdict
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 if __name__ == "__main__":
 
@@ -38,8 +40,9 @@ if __name__ == "__main__":
     print('Split: ', split)
     print("Fraction time: ", fraction_time)
 
-    write_path = 'processed/data/write/path'
+    write_path = os.path.join(SCRIPT_DIR, 'processed', args.dataset, split, args.spoof_name)
     if not args.dryrun:  os.makedirs(write_path, exist_ok=True)
+    print(f"Writing to: {write_path}")
 
     data_generator = datasets.get_data(args.dataset, 'ecg', spoof=spoof, spoof_name=args.spoof_name, split='all', fraction_time=fraction_time)
 
