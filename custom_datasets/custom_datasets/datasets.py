@@ -37,6 +37,10 @@ def get_read_path(dataset, spoof=False, spoof_name=None):
     props = get_props(dataset, spoof, spoof_name)
     return props.READ_PATH, props.OPTIONAL_ALT_READ_PATH
 
+def get_base_path(dataset, spoof=False, spoof_name=None):
+    """Return the base read path for a dataset."""
+    return get_read_path(dataset, spoof, spoof_name)[0]
+
 def get_orig_fs(dataset, datatype='ecg', spoof=False, spoof_name=None):
     ''' The orig ecg samplign frequency of the data read in. 
         Example  125 (orig) -> 128 (cyclegan) -> 500 (ecgxtractor)

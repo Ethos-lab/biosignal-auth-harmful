@@ -55,7 +55,7 @@ def train_base_classifier(dataset, epochs, device='cuda:0', save=False, log_inte
 
     criterion = nn.CrossEntropyLoss()
     optimizer = optim.Adam(model.parameters())
-    scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='min', factor=0.1, patience=10, threshold=0.001, eps=1e-5, verbose=True)
+    scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='min', factor=0.1, patience=10, threshold=0.001, eps=1e-5)
     early_stopper = EarlyStopper(patience=3, min_delta=1e-3)
 
     for e in range(epochs): 

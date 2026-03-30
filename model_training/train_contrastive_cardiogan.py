@@ -22,7 +22,7 @@ from plot_helpers import plot_and_save
 import json
 import copy
 
-from contrastive_losses import SupConLoss, SimCLRLoss
+from losses import SupConLoss, SimCLRLoss
 from models.yhcardiogan import IdentityEncoder
 
 parser = argparse.ArgumentParser(
@@ -120,7 +120,7 @@ if __name__ == "__main__":
 
     device = torch.device("cuda:"+str(args.gpu)) if torch.cuda.is_available() and not args.cpu else torch.device("cpu")  # this file needs to be shorter
     if not args.both_gpus:  
-        print('Using device: ', device, torch.cuda.get_device_name(device))
+        print('Using device: ', device, torch.cuda.get_device_name(device) if device.type == 'cuda' else '')
 
     # Loss weight terms for GAN, cyclic losses
     alpha, beta, gamma = args.alpha, args.beta, args.gamma
@@ -224,12 +224,12 @@ if __name__ == "__main__":
     # LR Schedulers
     if args.epochs - ceil(args.decay_epochs*args.epochs) <= 0:  args.decay_epochs = 0  # when epochs is small (under 2), which we do for debugging, make this not error
     lr_lambda = DecayLR(args.epochs, 0, ceil(args.decay_epochs*args.epochs)).step
-    lr_scheduler_G = torch.optim.lr_scheduler.LambdaLR(optimizer_G, lr_lambda=lr_lambda, verbose=True)
-    lr_scheduler_D_A = torch.optim.lr_scheduler.LambdaLR(optimizer_D_A, lr_lambda=lr_lambda, verbose=True)
-    lr_scheduler_D_B = torch.optim.lr_scheduler.LambdaLR(optimizer_D_B, lr_lambda=lr_lambda, verbose=True)
+    lr_scheduler_G = torch.optim.lr_scheduler.LambdaLR(optimizer_G, lr_lambda=lr_lambda)
+    lr_scheduler_D_A = torch.optim.lr_scheduler.LambdaLR(optimizer_D_A, lr_lambda=lr_lambda)
+    lr_scheduler_D_B = torch.optim.lr_scheduler.LambdaLR(optimizer_D_B, lr_lambda=lr_lambda)
     if DO_FREQ_DISC:
-        lr_scheduler_D_A_FREQ = torch.optim.lr_scheduler.LambdaLR(optimizer_D_A_FREQ, lr_lambda=lr_lambda, verbose=True)
-        lr_scheduler_D_B_FREQ = torch.optim.lr_scheduler.LambdaLR(optimizer_D_B_FREQ, lr_lambda=lr_lambda, verbose=True)
+        lr_scheduler_D_A_FREQ = torch.optim.lr_scheduler.LambdaLR(optimizer_D_A_FREQ, lr_lambda=lr_lambda)
+        lr_scheduler_D_B_FREQ = torch.optim.lr_scheduler.LambdaLR(optimizer_D_B_FREQ, lr_lambda=lr_lambda)
     print("Created learning rate schedulers")
     ####################################
 

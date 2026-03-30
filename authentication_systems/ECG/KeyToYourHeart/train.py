@@ -7,6 +7,8 @@ import time
 import random
 import pickle as pkl
 
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+
 def split_data(dataset, patient_ix, r=1, train_r=0.6):
     # So dataset is an [] with all patients data. patient_ix ones should be pos; otherwise neg 
     # rebalance pct means that the number of 0s/imposters i rebalance*num_genuines. So 1 is 100% is the same number
@@ -90,8 +92,8 @@ if __name__ == "__main__":
 
 
     # First read and split data  in 60/40 as they do 
-    read_path = 'path/to/processed/data'
-    patients = os.listdir(read_path)
+    read_path = os.path.join(SCRIPT_DIR, 'processed', args.dataset, 'train', args.spoof_name)
+    patients = [p for p in os.listdir(read_path) if p.endswith('.npy')]
 
 
     # Load all patients data first

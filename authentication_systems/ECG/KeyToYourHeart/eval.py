@@ -8,6 +8,9 @@ import random
 import pickle as pkl
 from collections import defaultdict
 from scipy.stats import binomtest
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+
 """
 Basically the same as test but we chose a random one of the provided dataset and see if it works
 If not, chose another random one
@@ -100,8 +103,8 @@ if __name__ == "__main__":
 
 
     # First read and spit data 
-    read_path = os.path.join('/media', 'big_hdd', 'kveena', 'key-to-heart', 'monday', args.dataset, 'test', args.spoof_name)
-    patients = os.listdir(read_path)
+    read_path = os.path.join(SCRIPT_DIR, 'processed', args.dataset, 'test', args.spoof_name)
+    patients = [p for p in os.listdir(read_path) if p.endswith('.npy')]
 
     sample_size = 50  # send in 10 at a time, basically the same as num_redos, averaging of n times
     num_trials = 10 

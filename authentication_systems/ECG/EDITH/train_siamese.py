@@ -88,7 +88,7 @@ class SiameseDataset(Dataset):
 
 def train_siamese(dataset, base_model_fn, epochs, device='cuda:0', save=False, log_interval=math.inf, no_early_stopping=False):
 
-    base_model_dict = torch.load(base_model_fn)
+    base_model_dict = torch.load(base_model_fn, weights_only=False)
     seq_len, n_classes = base_model_dict['seq_len'], base_model_dict['num_train_classes']
     base_model = BaseModel(seq_len=seq_len, n_classes=n_classes)
     base_model.load_state_dict(base_model_dict['model_state_dict'])
@@ -107,14 +107,14 @@ def train_siamese(dataset, base_model_fn, epochs, device='cuda:0', save=False, l
     # TODO torch.load
     model.apply(init_weights)
     model.to(device)
-    print("Training on device: ", torch.cuda.get_device_name(device))
+    print(f"Training on device: {torch.cuda.get_device_name(device) if torch.cuda.is_available() else device}")
 
     lr = 0.01 # TODO BAH Wasnt here before
     if dataset == 'hcitagging':
         lr = 0.0001 # Try this
     criterion = nn.MSELoss()
     optimizer = optim.Adam(model.parameters(), lr=lr, weight_decay=1e-5)
-    scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='min', factor=0.1, patience=10, threshold=0.001, eps=1e-5, verbose=True)
+    scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='min', factor=0.1, patience=10, threshold=0.001, eps=1e-5)
     early_stopper = EarlyStopper(patience=3, min_delta=1e-3)
 
     for e in range(epochs): 

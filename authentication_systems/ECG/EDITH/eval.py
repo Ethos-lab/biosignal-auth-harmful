@@ -185,7 +185,7 @@ def run_attempts(model, eer_thresh, device, eval_dset, spoof_dset, num_matches, 
 
 def eval_siamese(dataset, base_model_fn, siamese_model_fn, device='cuda:0', spoof_name='original', num_matches=100, num_repeats=100, baseline=False, baseline_per_pat=False):
 
-    base_model_dict = torch.load(base_model_fn)
+    base_model_dict = torch.load(base_model_fn, weights_only=False)
     seq_len, n_classes = base_model_dict['seq_len'], base_model_dict['num_train_classes']
     base_model = BaseModel(seq_len=seq_len, n_classes=n_classes)
     base_model.load_state_dict(base_model_dict['model_state_dict'])
@@ -199,7 +199,7 @@ def eval_siamese(dataset, base_model_fn, siamese_model_fn, device='cuda:0', spoo
     print("Num patients: ", eval_dset.NUM_PATIENTS, spoof_dset.NUM_PATIENTS)
 
     # Load saved base classifier
-    siamese_model_dict = torch.load(siamese_model_fn)
+    siamese_model_dict = torch.load(siamese_model_fn, weights_only=False)
     model = SiameseModel()
     model.load_state_dict(siamese_model_dict['model_state_dict'])
     eer = siamese_model_dict['EER']
